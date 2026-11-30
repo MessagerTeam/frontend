@@ -22,9 +22,11 @@ export type AuthContextValue = {
 
     signIn: (username: string, password: string) => Promise<void>;
     getAccessToken: () => Promise<string | null>;
+    refresh: () => Promise<void>;
+    registering: (username: string, email: string, password: string, displayName: string) => Promise<void>;
+
     setTokens: (
         accessToken: string | null,
-        refreshToken: string | null,
         newUser?: UserSummary | null
     ) => Promise<void>;
     logout: () => Promise<void>

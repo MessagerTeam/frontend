@@ -2,8 +2,9 @@
 type generateTypeUser<T> = {
     "userId": string,
     "username": string,
-    "display_name": string,
+    "displayName": string,
     "avatarUrl": string | null,
+    "email": string
 }
 
 export type UserSummary = generateTypeUser<{}>

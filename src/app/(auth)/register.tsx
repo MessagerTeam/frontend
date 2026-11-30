@@ -5,16 +5,17 @@ import { useRouter } from "expo-router";
 
 import { Button } from "@/components/ui/button";
 import { useHttp } from "@/providers/http/useHttp";
+import {useAuth} from "@/providers/auth/useAuth";
 
 export default function RegisterScreen() {
     const router = useRouter();
     const { http } = useHttp();
+    const {registering, isLoading} = useAuth();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [displayName, setDisplayName] = useState("");
-    const [isLoading, setIsLoading] = useState(false);
 
     const handleRegister = async () => {
         if (!name.trim() || !email.trim() || !password) {
@@ -23,14 +24,10 @@ export default function RegisterScreen() {
         }
 
         try {
-            setIsLoading(true);
 
-            await http.post("/auth/register", {
-                name: name.trim(),
-                email: email.trim(),
-                password,
-                displayName: displayName,
-            });
+
+
+            await registering(name.trim(), email.trim(), password, displayName);
 
             Alert.alert(
                 "Успешно",
@@ -45,7 +42,7 @@ export default function RegisterScreen() {
 
             Alert.alert("Ошибка регистрации", message);
         } finally {
-            setIsLoading(false);
+
         }
     };
 

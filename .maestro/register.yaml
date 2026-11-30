@@ -2,20 +2,47 @@ appId: com.art_25.frontend
 ---
 - launchApp:
     clearState: true
+
 - extendedWaitUntil:
     visible:
       id: login.registerLink
     timeout: 60000
+
 - tapOn:
     id: login.registerLink
+
+- extendedWaitUntil:
+    visible:
+      id: register.heading
+    timeout: 10000
+
 - assertVisible:
     id: register.heading
+
 - tapOn:
     id: register.submit
-- tapOn: "OK"
+
+- extendedWaitUntil:
+    visible:
+      text: "Заполните все поля"
+    timeout: 5000
+
+- assertVisible:
+    text: "Заполните все поля"
+
+- tapOn:
+    text: "OK"
+
 - assertVisible:
     id: register.heading
+
 - tapOn:
     id: register.loginLink
+
+- extendedWaitUntil:
+    visible:
+      id: login.heading
+    timeout: 10000
+
 - assertVisible:
     id: login.heading

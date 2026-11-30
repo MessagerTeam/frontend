@@ -65,6 +65,7 @@ export default function Login() {
                 secureTextEntry
             />
             <Button
+                testID="login.submit"
                 type="button"
                 onPress={handleLogin}
                 disabled={isSubmitting || isLoading}
@@ -72,7 +73,7 @@ export default function Login() {
                 {isSubmitting ? (
                     <ActivityIndicator color="#FFFFFF" />
                 ) : (
-                    <Text className="text-white" testID="login.submit">
+                    <Text className="text-white">
                         Войти
                     </Text>
                 )}

@@ -85,6 +85,7 @@ export default function RegisterScreen() {
                 onChangeText={setDisplayName}
             />
             <Button
+                testID="register.submit"
                 type="button"
                 onPress={handleRegister}
                 disabled={isLoading}
@@ -92,16 +93,17 @@ export default function RegisterScreen() {
                 {isLoading ? (
                     <ActivityIndicator color="white" />
                 ) : (
-                    <Text className="text-white" testID="register.submit">
+                    <Text className="text-white">
                         Зарегистрироваться
                     </Text>
                 )}
             </Button>
             <Button
+                testID="register.loginLink"
                 type="button"
                 onPress={() => router.replace("/login")}
             >
-                <Text className="text-white" testID="register.loginLink">
+                <Text className="text-white">
                     Уже есть аккаунт? Войти
                 </Text>
             </Button>

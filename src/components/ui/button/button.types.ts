@@ -4,5 +4,6 @@ export type ButtonProps = {
     children?: React.ReactNode,
     classList?: string[],
     disabled?: boolean,
+    testID?: string,
     onPress?: () => void
 }

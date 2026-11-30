@@ -10,11 +10,11 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/providers/auth/useAuth';
-import { Link } from 'expo-router';
+import {Link, useRouter} from 'expo-router';
 
 export default function Login() {
     const { signIn, isLoading } = useAuth();
-
+    const router = useRouter();
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,7 +28,7 @@ export default function Login() {
         try {
             setIsSubmitting(true);
             await signIn(username.trim(), password);
-
+            router.replace("/chats");
         } catch (error) {
             Alert.alert(
                 'Ошибка авторизации',

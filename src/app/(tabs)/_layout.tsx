@@ -19,7 +19,7 @@ export default function TabsLayout() {
             screenOptions={{
                 headerShown: false,
                 tabBarButton: (props) => (
-                    <GlassTabButton {...props} />
+                    <GlassTabButton {...(props as any)} />
                 ),
 
                 tabBarActiveTintColor: ACTIVE_COLOR,
@@ -80,7 +80,6 @@ export default function TabsLayout() {
                         <TabIcon
                             name={focused ? "chatbubbles" : "chatbubbles-outline"}
                             focused={focused}
-                            color={color}
                         />
                     ),
                 }}
@@ -94,7 +93,6 @@ export default function TabsLayout() {
                         <TabIcon
                             name={focused ? "people" : "people-outline"}
                             focused={focused}
-                            color={color}
                         />
                     ),
                 }}
@@ -108,7 +106,6 @@ export default function TabsLayout() {
                         <TabIcon
                             name={focused ? "call" : "call-outline"}
                             focused={focused}
-                            color={color}
                         />
                     ),
                 }}
@@ -122,7 +119,6 @@ export default function TabsLayout() {
                         <TabIcon
                             name={focused ? "person" : "person-outline"}
                             focused={focused}
-                            color={color}
                         />
                     ),
                 }}
@@ -133,7 +129,7 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
     glassContainer: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         borderRadius: 26,
         overflow: "hidden",
 
@@ -155,7 +151,7 @@ const styles = StyleSheet.create({
     },
 
     glassOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: "rgba(255,255,255,0.12)",
     },
 

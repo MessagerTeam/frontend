@@ -6,6 +6,7 @@ import {
     useState,
     useEffect, ReactNode,
 } from 'react';
+import { AuthStorage } from '@/util/AuthStorage';
 import * as SecureStore from 'expo-secure-store';
 import {
     ACCESS_TOKEN_KEY,
@@ -14,6 +15,7 @@ import {
 } from "@/types/http";
 import {UserSummary} from "@/types/user";
 import {API_BASE_URL} from "@/constants/api";
+import {data} from "browserslist";
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -27,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         async function restoreSession(){
             try{
-                const storedToken = await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+                const storedToken = await AuthStorage.getItem(ACCESS_TOKEN_KEY);
 
                 if(isMounted && storedToken){
                     setAccessToken(storedToken);
@@ -51,23 +53,64 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             return accessToken;
         }
 
-        return SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
+        return AuthStorage.getItem(ACCESS_TOKEN_KEY);
     }, [accessToken]);
 
     const setTokens = useCallback(async (
         newAccessToken: string | null,
-        newRefreshToken: string | null,
         newUser?: UserSummary | null
     ) => {
 
-        await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, newAccessToken || "");
-        await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, newRefreshToken || "");
+        await AuthStorage.setItem(ACCESS_TOKEN_KEY, newAccessToken || "");
 
         setAccessToken(newAccessToken);
 
         if (newUser !== undefined) {
             setUser(newUser);
         }
+    },[])
+
+    const registering = useCallback(async (username: string, email: string, password: string, displayName: string) => {
+        const response = await fetch(
+            `${API_BASE_URL}/auth/register`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, email, password, displayName }),
+            },
+        );
+
+        if(!response.ok){
+            throw new Error('Service returned error');
+        }
+
+        const data = (await response.json()) as {
+            accessToken: string;
+            user: UserSummary;
+        }
+
+        await setTokens(data.accessToken, data.user);
+
+    }, [setTokens]);
+
+    const refresh = useCallback(async () => {
+       const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+           method: 'POST',
+           headers: {}
+       })
+
+        if(!response.ok){
+            throw new Error('Service returned error');
+        }
+
+        const data = (await response.json()) as {
+            accessToken: string;
+            user: UserSummary;
+        }
+
+        await setTokens(data.accessToken, data.user);
     },[])
 
     const signIn = useCallback(async (username: string, password: string) => {
@@ -88,11 +131,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         const data = (await response.json()) as {
             accessToken: string;
-            refreshToken: string;
             user: UserSummary;
         }
 
-        await setTokens(data.accessToken, data.refreshToken, data.user);
+        await setTokens(data.accessToken, data.user);
 
     },[setTokens]);
 
@@ -100,8 +142,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setAccessToken(null);
         setUser(null);
 
-        await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
-        await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY);
+        await AuthStorage.removeItem(ACCESS_TOKEN_KEY);
+        await AuthStorage.removeItem(REFRESH_TOKEN_KEY);
     }, [])
 
     const value = useMemo(
@@ -113,13 +155,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setTokens,
             getAccessToken,
             logout,
-            signIn
+            signIn,
+            refresh,
+            registering
         }),
         [
             isLoading,
             accessToken,
             user,
             signIn,
+            refresh,
+            registering,
             getAccessToken,
             setTokens,
             logout,

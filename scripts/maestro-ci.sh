@@ -7,7 +7,18 @@ adb reverse tcp:8081 tcp:8081
 
 npx expo start --localhost --port 8081 > /tmp/expo-metro.log 2>&1 &
 METRO_PID=$!
-trap 'kill "$METRO_PID" 2>/dev/null || true' EXIT
+cleanup() {
+  status=$?
+  if [ "$status" -ne 0 ]; then
+    echo "Metro logs:"
+    cat /tmp/expo-metro.log || true
+    echo "Android app logs:"
+    adb logcat -d -t 500 | grep -Ei 'ReactNativeJS|AndroidRuntime|FATAL EXCEPTION|Unable to load script' || true
+  fi
+  kill "$METRO_PID" 2>/dev/null || true
+  exit "$status"
+}
+trap cleanup EXIT
 
 for attempt in $(seq 1 60); do
   if curl --silent --fail http://127.0.0.1:8081/status > /dev/null; then

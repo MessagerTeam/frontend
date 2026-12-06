@@ -1,7 +1,4 @@
 appId: com.art_25.frontend
-onFlowStart:
-  - stopApp
-  - launchApp
 ---
 - extendedWaitUntil:
     visible:

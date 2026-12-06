@@ -12,6 +12,6 @@ export const API_BASE_URL =
     Platform.OS === 'android'
         ? normalizedApiBaseUrl.replace(
               /^(https?:\/\/)(localhost|127\.0\.0\.1)(?=[:/])/i,
-              (_, protocol: string) => `${protocol}10.0.2.2`,
+              (_match: string, protocol: string) => `${protocol}10.0.2.2`,
           )
         : normalizedApiBaseUrl;

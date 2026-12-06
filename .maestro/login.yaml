@@ -1,7 +1,7 @@
 appId: com.art_25.frontend
 ---
 - launchApp:
-    clearState: true
+    appId: com.art_25.frontend
 
 - extendedWaitUntil:
     visible:

@@ -9,12 +9,25 @@ export default function createHttpClient(
     const http = axios.create({
         baseURL,
         timeout: 15_000,
+        withCredentials: true,
         headers: {
             'Content-Type': 'application/json',
         }
     });
 
     http.interceptors.request.use(
+        async (config) => {
+            const accessToken = await getAccessToken?.();
+
+            if (accessToken) {
+                config.headers.set('Authorization', `Bearer ${accessToken}`);
+            }
+
+            return config;
+        },
+    );
+
+    http.interceptors.response.use(
         (response) => response,
         async (error: AxiosError) => {
             if(error.response?.status === 401) {

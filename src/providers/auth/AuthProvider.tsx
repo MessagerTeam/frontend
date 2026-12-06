@@ -15,7 +15,6 @@ import {
 } from "@/types/http";
 import {UserSummary} from "@/types/user";
 import {API_BASE_URL} from "@/constants/api";
-import {data} from "browserslist";
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -75,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             `${API_BASE_URL}/auth/register`,
             {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -98,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const refresh = useCallback(async () => {
        const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
            method: 'POST',
-           headers: {}
+           credentials: 'include',
        })
 
         if(!response.ok){
@@ -111,13 +111,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         await setTokens(data.accessToken, data.user);
-    },[])
+    },[setTokens])
 
     const signIn = useCallback(async (username: string, password: string) => {
         const response = await fetch(
             `${API_BASE_URL}/auth/login`,
             {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json',
                 },

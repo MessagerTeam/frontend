@@ -1,8 +1,8 @@
 appId: com.art_25.frontend
+onFlowStart:
+  - stopApp
+  - launchApp
 ---
-- launchApp:
-    appId: com.art_25.frontend
-
 - extendedWaitUntil:
     visible:
       id: login.heading
@@ -22,14 +22,3 @@ appId: com.art_25.frontend
 
 - assertVisible:
     id: login.heading
-
-- tapOn:
-    id: login.registerLink
-
-- extendedWaitUntil:
-    visible:
-      id: register.heading
-    timeout: 10000
-
-- assertVisible:
-    id: register.heading

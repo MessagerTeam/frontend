@@ -1,8 +1,7 @@
 appId: com.art_25.frontend
-onFlowStart:
-  - openLink:
-      link: exp+frontend://?__expo_url=http%3A%2F%2Flocalhost%3A8081
 ---
+- openLink:
+    link: exp+frontend://?__expo_url=http%3A%2F%2Flocalhost%3A8081
 - extendedWaitUntil:
     visible:
       id: login.heading

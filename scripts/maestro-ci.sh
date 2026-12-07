@@ -14,6 +14,11 @@ cleanup() {
     cat /tmp/expo-metro.log || true
     echo "Android app logs:"
     adb logcat -d -t 500 | grep -Ei 'ReactNativeJS|AndroidRuntime|FATAL EXCEPTION|Unable to load script' || true
+    echo "Current Android activity:"
+    adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' || true
+    echo "Android UI hierarchy:"
+    adb shell uiautomator dump /sdcard/maestro-window.xml >/dev/null 2>&1 || true
+    adb shell cat /sdcard/maestro-window.xml | sed 's/></>\n</g' | grep -E 'text=|resource-id=|content-desc=' | head -80 || true
   fi
   kill "$METRO_PID" 2>/dev/null || true
   exit "$status"
@@ -29,4 +34,6 @@ done
 
 curl --fail --silent http://127.0.0.1:8081/status > /dev/null
 npx expo run:android --no-bundler
+adb shell am start -W -a android.intent.action.VIEW -d \
+  'exp+frontend://?__expo_url=http%3A%2F%2Flocalhost%3A8081'
 npm run test:maestro

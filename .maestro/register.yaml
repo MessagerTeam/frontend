@@ -2,6 +2,11 @@ appId: com.art_25.frontend
 ---
 - openLink:
     link: exp+frontend://?__expo_url=http%3A%2F%2Flocalhost%3A8081
+- runFlow:
+    when:
+      visible: "Pixel Launcher isn't responding"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible:
       id: login.registerLink

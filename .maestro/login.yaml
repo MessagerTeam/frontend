@@ -1,0 +1,24 @@
+appId: com.art_25.frontend
+onFlowStart:
+  - openLink:
+      link: exp+frontend://?__expo_url=http%3A%2F%2Flocalhost%3A8081
+---
+- extendedWaitUntil:
+    visible:
+      id: login.heading
+    timeout: 60000
+
+- assertVisible:
+    id: login.heading
+
+- tapOn:
+    id: login.submit
+
+- assertVisible:
+    text: "Заполните имя и пароль"
+
+- tapOn:
+    text: "OK"
+
+- assertVisible:
+    id: login.heading
